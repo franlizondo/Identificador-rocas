@@ -1,0 +1,21 @@
+# Fotos: NO se suben al repositorio (pesan mucho y pueden tener derechos de autor).
+# Se guardan en Google Drive (ver datos/README.md).
+datos/**/*.jpg
+datos/**/*.jpeg
+datos/**/*.png
+datos/**/*.heic
+datos/**/*.webp
+datos/fotos/
+
+# Archivos temporales de Python y de notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Modelos intermedios grandes (solo subimos el .tflite final)
+modelo/**/saved_model/
+modelo/**/*.keras
+modelo/**/*.h5
+
+# Sistema
+.DS_Store
