@@ -79,5 +79,5 @@ Ver las instrucciones paso a paso en [`modelo/README.md`](modelo/README.md).
 ## Limitaciones conocidas
 
 - Las fotos del dataset público son en su mayoría de internet y **no son del NOA**. El modelo hay que mejorarlo con fotos propias.
-- **Gneis (37 fotos) y andesita (27 fotos)** tienen muy pocas fotos en el dataset público: el modelo va a ser flojo en esas dos hasta que sumemos fotos propias.
+- **Gneis (37 fotos), andesita (27), esquisto (92) y granito (107, después de quitar repetidas)** tienen pocas fotos en el dataset público: el modelo va a ser flojo en esas rocas hasta que sumemos fotos propias.
 - Una foto sola **no alcanza** para identificar una roca con seguridad; por eso la app hace preguntas de campo. La app es una ayuda para aprender, no reemplaza el criterio de un geólogo.

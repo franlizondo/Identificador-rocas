@@ -7,7 +7,7 @@
 
 ## Qué hace el notebook, en resumen
 
-1. Descarga el dataset público **`udayl/rocks`** de Hugging Face (≈530 MB).
+1. Descarga el dataset público **`udayl/rocks`** de Hugging Face (dos `.zip`, ≈530 MB) y lo descomprime.
 2. Revisa qué etiquetas tiene **de verdad** (son 98, no 7) y se queda solo con nuestras 8 rocas.
 3. Quita fotos repetidas y las separa en entrenamiento (70 %), validación (15 %) y prueba (15 %).
 4. Entrena **MobileNetV2** con *transfer learning*, en dos fases.
@@ -19,12 +19,13 @@
 
 1. Abrí **Safari** (o Chrome) e iniciá sesión en tu cuenta de Google.
 2. Entrá a **https://colab.research.google.com**.
-3. En la ventana "Abrir notebook" elegí la pestaña **GitHub**.
+   - **Atajo más fácil:** abrí directamente este enlace (el repositorio es público):
+     `https://colab.research.google.com/github/franlizondo/Identificador-rocas/blob/claude/sleepy-euler-h6ltlx/modelo/entrenamiento.ipynb`
+3. Si preferís buscarlo: la página de inicio nueva de Colab no muestra la pestaña GitHub. Tocá **+ Nuevo notebook**,
+   después **Archivo → Abrir notebook**, y ahí elegí la pestaña **GitHub**.
    - Si el repositorio es **privado**, tildá **"Incluir repositorios privados"** y autorizá a Colab a ver tu GitHub.
    - Escribí `franlizondo/Identificador-rocas`, elegí la **rama** donde está el notebook y tocá `modelo/entrenamiento.ipynb`.
-   - Atajo (si el repositorio es público), con la rama de esta sesión:
-     `https://colab.research.google.com/github/franlizondo/Identificador-rocas/blob/claude/sleepy-euler-h6ltlx/modelo/entrenamiento.ipynb`
-     (cuando se una a `main`, cambiá `claude/sleepy-euler-h6ltlx` por `main`).
+   - Cuando el trabajo se una a `main`, en el enlace de arriba cambiá `claude/sleepy-euler-h6ltlx` por `main`.
 4. **Guardá una copia propia:** menú **Archivo → Guardar una copia en Drive**. Así podés modificarlo sin tocar el original.
 5. Activá la GPU: **Entorno de ejecución → Cambiar tipo de entorno de ejecución → GPU T4 → Guardar**.
 6. Ejecutá: **Entorno de ejecución → Ejecutar todas**, o tocá ▶️ en cada celda, en orden.

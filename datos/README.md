@@ -18,7 +18,7 @@ Lo que encontramos al revisarlo (noviembre 2026):
 
 | Nuestra roca | Etiquetas del dataset que usamos | Fotos |
 |--------------|----------------------------------|------:|
-| granito  | `Granite` (101) + `granite` (113) | 214 |
+| granito  | `Granite` (101) + `granite` (113) | 214 (**107** sin repetidas) |
 | gneis    | `gneiss` | **37** |
 | esquisto | `Schists` | 93 |
 | cuarcita | `Quartzite` (477) + `quartzite` (40) | 517 |

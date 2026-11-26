@@ -4,6 +4,21 @@ Registro de decisiones, resultados y cosas aprendidas. Agregá lo nuevo arriba d
 
 ---
 
+## 2026-11-26 — Corrección: error al cargar el dataset en Colab
+
+- **Síntoma:** en Colab, el Paso 3 (`load_dataset("udayl/rocks")`) descargaba los zip pero fallaba en
+  "Generating train split 0%" con `DatasetGenerationError`.
+- **Causa:** las versiones nuevas de la biblioteca `datasets` leen mal las carpetas de este dataset y
+  toman `rocks@5ffc27f…` como si fuera una etiqueta (`ValueError: Invalid string class label`).
+- **Solución:** el notebook ya no usa `load_dataset`. Baja los dos `.zip` con `hf_hub_download`,
+  los descomprime y toma la etiqueta del **nombre de la carpeta** de cada foto. Las cantidades por clase
+  coinciden con las de la revisión anterior.
+- **Fotos repetidas:** al quitar duplicados exactos quedaron: andesita 27, arenisca 363, basalto 216,
+  caliza 919, cuarcita 497, esquisto 92, gneis 37, **granito 107** (de 214: la mitad eran copias entre
+  las dos colecciones). Granito pasa a ser otra clase con pocas fotos.
+
+---
+
 ## 2026-11-26 — Sesión 1: estructura, notebook y fichas
 
 ### Qué se hizo
