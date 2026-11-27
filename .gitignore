@@ -23,3 +23,7 @@ modelo/**/*.h5
 # La app recibe una copia del modelo al compilar (desde modelo/exportado/)
 app/assets/modelo/*.tflite
 app/assets/modelo/etiquetas.txt
+
+# Versión web: archivos de LiteRT.js que se generan al compilar (web_litert/preparar.sh)
+app/web/litert/
+app/web_litert/node_modules/

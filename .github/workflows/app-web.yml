@@ -1,0 +1,91 @@
+# Compila la VERSIÓN WEB de la app y la publica en GitHub Pages:
+#   https://franlizondo.github.io/Identificador-rocas/
+# Se abre desde cualquier celular (iPhone incluido) y funciona sin internet
+# después de abrirla una vez. La app de celular (app-android.yml) no cambia.
+#
+# Requisito (una sola vez): en GitHub, Settings → Pages → Source: "GitHub Actions".
+name: App Web
+
+on:
+  push:
+    paths:
+      - "app/**"
+      - "modelo/exportado/**"
+      - "modelo/herramientas/**"
+      - ".github/workflows/app-web.yml"
+  workflow_dispatch: # permite ejecutarlo a mano desde la pestaña Actions
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Si llegan dos cambios seguidos, se publica solo el último.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Preparar el modelo para la web (tamaño de entrada fijo)
+        run: |
+          pip install --quiet tensorflow-cpu==2.21.0
+          python ../modelo/herramientas/modelo_para_web.py \
+            ../modelo/exportado/rocas.tflite assets/modelo/rocas.tflite
+          cp ../modelo/exportado/etiquetas.txt assets/modelo/
+
+      - name: Instalar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Preparar LiteRT.js (ejecuta el modelo en el navegador)
+        run: sh web_litert/preparar.sh
+
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.9"
+          channel: stable
+          cache: true
+
+      - name: Compilar la versión web
+        run: |
+          flutter pub get
+          flutter build web --release --no-web-resources-cdn --base-href /Identificador-rocas/
+          cd build/web
+          # Archivos de depuración que no hacen falta para usar la app.
+          find . -name "*.symbols" -delete
+          # Lista de archivos a guardar para usar la app sin internet (ver web_litert/puente.js).
+          find assets -type f | sort | python3 -c "import sys, json; json.dump([l.strip() for l in sys.stdin], open('lista_offline.json', 'w'))"
+          du -sh .
+
+      - name: Preparar la publicación
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/build/web
+
+  publicar:
+    needs: compilar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacion.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: publicacion
+        uses: actions/deploy-pages@v4

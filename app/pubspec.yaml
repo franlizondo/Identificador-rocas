@@ -67,3 +67,13 @@ flutter:
     - assets/ejemplos/
     - assets/pruebas/
 
+  # Letra Roboto incluida en la app (licencia Apache 2.0, ver assets/fuentes/).
+  # En la versión web evita que el navegador la descargue de internet.
+  fonts:
+    - family: Roboto
+      fonts:
+        - asset: assets/fuentes/Roboto-Regular.ttf
+        - asset: assets/fuentes/Roboto-Medium.ttf
+          weight: 500
+        - asset: assets/fuentes/Roboto-Bold.ttf
+          weight: 700

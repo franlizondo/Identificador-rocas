@@ -50,7 +50,7 @@
       "nombre": "Caliza",
       "tipo": "Sedimentaria química u orgánica (bioquímica)",
       "formacion": "El carbonato de calcio precipita del agua (mares, lagos) o se acumula a partir de caparazones y esqueletos de organismos.",
-      "minerales": ["Calcita (CaCO₃) mayoritaria", "Puede tener dolomita, arcilla, cuarzo y fósiles"],
+      "minerales": ["Calcita (carbonato de calcio, CaCO3) mayoritaria", "Puede tener dolomita, arcilla, cuarzo y fósiles"],
       "reconocimiento": ["Burbujea con ácido clorhídrico diluido: es la prueba más importante", "Blanda: se raya con el cortaplumas pero no con la uña", "Colores: gris, blanco, crema, beige", "Grano fino; puede tener fósiles u oolitas", "Las calizas dolomíticas burbujean poco"],
       "confusiones": "Mármol (cristales brillantes), dolomía (reacción débil), arenisca con cemento calcáreo.",
       "noa": "Por ejemplo, calizas de la Formación Yacoraite (Grupo Salta), en Salta y Jujuy (a verificar)."

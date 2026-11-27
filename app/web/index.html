@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- Flutter reemplaza $FLUTTER_BASE_HREF por la carpeta donde se publica la app
+       (en GitHub Pages: /Identificador-rocas/). -->
+  <base href="$FLUTTER_BASE_HREF">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Identificador de rocas con inteligencia artificial para estudiantes de geología. Funciona sin internet.">
+
+  <!-- Para iPhone: se puede agregar a la pantalla de inicio como si fuera una app. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Rocas">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="icon" type="image/png" href="favicon.png"/>
+  <meta name="theme-color" content="#8D5A2B">
+
+  <title>Identificador de Rocas</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body { margin: 0; background: #fffbf8; font-family: sans-serif; }
+    #cargando {
+      position: fixed; inset: 0; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 16px;
+      color: #5b3b1c; text-align: center; padding: 24px;
+    }
+    #cargando .rueda {
+      width: 40px; height: 40px; border-radius: 50%;
+      border: 4px solid #e8d5c4; border-top-color: #8D5A2B;
+      animation: girar 1s linear infinite;
+    }
+    @keyframes girar { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <!-- Se ve mientras se descarga la app (la primera vez puede tardar un poco). -->
+  <div id="cargando">
+    <div class="rueda"></div>
+    <div><strong>Identificador de Rocas</strong></div>
+    <div>Cargando… La primera vez puede tardar un minuto.<br>Después funciona sin internet.</div>
+  </div>
+
+  <!-- Puente con LiteRT.js: ejecuta el modelo rocas.tflite en el navegador. -->
+  <script src="litert/puente.js"></script>
+
+  <script>
+    // Guarda la app en el celular para usarla sin internet (ver sw.js).
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch((e) => console.warn('Sin modo offline:', e));
+      });
+    }
+    // Saca el cartel de "Cargando…" cuando la app ya se dibujó.
+    window.addEventListener('flutter-first-frame', () => {
+      const cartel = document.getElementById('cargando');
+      if (cartel) cartel.remove();
+    });
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

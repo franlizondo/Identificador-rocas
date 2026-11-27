@@ -140,18 +140,36 @@ class _Respuesta extends StatelessWidget {
     final tema = Theme.of(context);
     final puesto = ordenadas.indexWhere((e) => e.key == rocaReal) + 1;
     final nombre = datos.nombre(rocaReal).toLowerCase();
+    // Usamos íconos y no emojis: así se ven bien también en la versión web sin internet.
     final String mensaje;
+    final IconData icono;
+    final Color color;
     if (puesto == 1) {
-      mensaje = '✅ Esta foto es de $nombre: la app acertó.';
+      mensaje = 'Esta foto es de $nombre: la app acertó.';
+      icono = Icons.check_circle;
+      color = Colors.green.shade700;
     } else if (puesto <= 3) {
-      mensaje = '🟡 Esta foto es de $nombre: quedó en el puesto $puesto.';
+      mensaje = 'Esta foto es de $nombre: quedó en el puesto $puesto.';
+      icono = Icons.adjust;
+      color = Colors.amber.shade800;
     } else {
-      mensaje = '❌ Esta foto es de $nombre: quedó fuera de las 3 primeras (puesto $puesto).';
+      mensaje = 'Esta foto es de $nombre: quedó fuera de las 3 primeras (puesto $puesto).';
+      icono = Icons.cancel;
+      color = Colors.red.shade700;
     }
     return Card(
       key: const Key('respuesta_real'),
       color: tema.colorScheme.secondaryContainer,
-      child: Padding(padding: const EdgeInsets.all(12), child: Text(mensaje)),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Row(
+          children: [
+            Icon(icono, color: color),
+            const SizedBox(width: 8),
+            Expanded(child: Text(mensaje)),
+          ],
+        ),
+      ),
     );
   }
 }

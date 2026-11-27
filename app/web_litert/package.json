@@ -1,0 +1,15 @@
+{
+  "name": "identificador-rocas-puente-web",
+  "private": true,
+  "description": "Puente entre la app Flutter (versión web) y LiteRT.js, que ejecuta rocas.tflite en el navegador.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "preparar": "sh preparar.sh"
+  },
+  "dependencies": {
+    "@litertjs/core": "2.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

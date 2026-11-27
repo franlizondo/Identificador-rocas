@@ -12,6 +12,30 @@ App para Android (y más adelante iPhone) que identifica rocas a partir de una f
 4. **Resultado final:** los porcentajes recalculados con las respuestas (y cuánto daba solo la foto).
 5. **Ficha:** tocando cualquier roca.
 
+## Versión web (iPhone y cualquier navegador)
+
+La misma app también se publica como página web en
+**https://franlizondo.github.io/Identificador-rocas/** (archivo `.github/workflows/app-web.yml`).
+
+- Se abre con un enlace desde cualquier celular: iPhone, Android, iPad o computadora.
+- "Sacar una foto" abre la **cámara real** del celular.
+- Después de abrirla **una vez con internet, funciona sin internet** (la página guarda todo en el celular).
+- En el iPhone: Safari → botón Compartir → **"Agregar a pantalla de inicio"**, y queda como una app más.
+- La primera vez descarga unos 15–20 MB (el motor que ejecuta el modelo y el dibujo de la app).
+
+Cómo funciona por dentro (solo cambia la parte que ejecuta el modelo; todo lo demás es el mismo código):
+
+| | Celular (APK) | Web |
+|---|---|---|
+| Ejecuta el modelo con | `tflite_flutter` (`lib/modelo/clasificador_movil.dart`) | LiteRT.js (`lib/modelo/clasificador_web.dart` + `web_litert/puente.js`) |
+| Archivo del modelo | `rocas.tflite` tal cual | copia con tamaño de entrada fijo, generada al compilar (`modelo/herramientas/modelo_para_web.py`) |
+| Sin internet | siempre | después de abrirla una vez (`web/sw.js`) |
+
+Se comprobó en Chromium que la web da los mismos resultados que Python (diferencias de hasta 1,3 puntos
+porcentuales), que la galería funciona y que abre y analiza fotos sin conexión.
+
+**Para activarla (una sola vez):** en GitHub, **Settings → Pages → Source: "GitHub Actions"**.
+
 ## Organización del código
 
 ```
@@ -22,13 +46,18 @@ app/
 │   ├── logica/puntaje.dart          ← combina la foto con las respuestas
 │   ├── modelo/
 │   │   ├── preprocesamiento.dart    ← prepara la foto igual que en el entrenamiento
-│   │   └── clasificador.dart        ← ejecuta rocas.tflite
+│   │   ├── clasificador.dart        ← elige la versión según dónde corre la app
+│   │   ├── clasificador_movil.dart  ← celular: ejecuta rocas.tflite con tflite_flutter
+│   │   └── clasificador_web.dart    ← navegador: ejecuta rocas.tflite con LiteRT.js
 │   └── pantallas/                   ← inicio, resultado, preguntas, ficha
 ├── assets/
 │   ├── datos/fichas.json            ← copia de docs/fichas_rocas.md
 │   ├── datos/preguntas.json         ← copia de docs/preguntas_identificacion.md
 │   ├── ejemplos/                    ← 8 fotos de ejemplo
+│   ├── fuentes/                     ← letra Roboto (para que la web funcione sin internet)
 │   └── modelo/                      ← se llena al compilar desde modelo/exportado/
+├── web/                             ← página de la versión web (index.html, sw.js para usarla sin internet)
+├── web_litert/                      ← puente con LiteRT.js (se empaqueta al compilar)
 └── test/                            ← pruebas automáticas
 ```
 

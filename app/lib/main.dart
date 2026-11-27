@@ -26,6 +26,7 @@ class IdentificadorRocasApp extends StatelessWidget {
       theme: ThemeData(
         colorSchemeSeed: const Color(0xFF8D5A2B), // marrón "roca"
         useMaterial3: true,
+        fontFamily: 'Roboto', // incluida en la app (ver pubspec.yaml)
       ),
       home: const PantallaInicio(),
     );

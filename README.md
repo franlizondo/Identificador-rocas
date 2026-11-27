@@ -18,6 +18,11 @@ Funciona **sin internet**: el modelo de inteligencia artificial va adentro de la
 
 Toda la app está en español.
 
+**Versiones:**
+- **Android:** instalador `.apk` (ver `app/README.md`).
+- **Web, para iPhone y cualquier celular:** https://franlizondo.github.io/Identificador-rocas/. Funciona sin internet
+  después de abrirla una vez.
+
 ## Rocas de la primera versión
 
 Elegimos 8 rocas comunes en el noroeste argentino:
@@ -62,7 +67,7 @@ Identificador-rocas/
 | 4. App Flutter (Android) | Cámara → modelo → top 3 → preguntas → ficha | ✅ Primera versión probada en Appetize (falta celular real) |
 | 5. Fotos propias | Juntar fotos reales del NOA (ver `datos/README.md`) y reentrenar | ⏳ Pendiente |
 | 6. Pruebas con estudiantes | Probar en el campo, medir aciertos, corregir | ⏳ Pendiente |
-| 7. iPhone | Compilar y probar la versión para iOS | ⏳ Pendiente |
+| 7. iPhone | Versión web (funciona en iPhone) ✅ · App nativa de iOS (requiere cuenta de Apple) ⏳ | 🟡 En parte |
 
 ## Conceptos básicos (para empezar)
 

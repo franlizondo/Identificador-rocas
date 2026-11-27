@@ -4,6 +4,22 @@ Registro de decisiones, resultados y cosas aprendidas. Agregá lo nuevo arriba d
 
 ---
 
+## 2026-11-27 — Versión web (para iPhone y cualquier navegador)
+
+- Misma app Flutter compilada para web; solo cambia el clasificador: `clasificador_web.dart` + LiteRT.js 2.6.0
+  (motor WebAssembly de Google para `.tflite`). La versión de celular no cambió.
+- Problema: LiteRT.js exige tamaño de entrada fijo y el modelo tenía `[-1, 224, 224, 3]` → se genera al compilar una
+  copia con `[1, 224, 224, 3]` (`modelo/herramientas/modelo_para_web.py`, mismos pesos y mismos resultados).
+- Problema: el service worker de Flutter se borra a sí mismo → arranque propio (`web/flutter_bootstrap.js`) y
+  service worker propio (`web/sw.js`): red primero, copia guardada si no hay internet.
+- Letra Roboto incluida y emojis reemplazados por íconos, para que sin internet no falten caracteres.
+- Verificado en Chromium (pantalla de iPhone): carga, ejemplos, galería y modo sin internet funcionan; resultados
+  iguales a Python (hasta 1,3 puntos de diferencia). **Falta probar en un iPhone real** (Safari usa la versión
+  "compat" del motor, que no se pudo probar acá).
+- Publicación: GitHub Pages con `.github/workflows/app-web.yml`.
+
+---
+
 ## 2026-11-27 — Primera versión de la app
 
 - App Flutter en `app/` (Flutter 3.47.9, `tflite_flutter` 0.12.1). Pantallas: inicio, resultado,
