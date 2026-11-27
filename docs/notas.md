@@ -4,6 +4,28 @@ Registro de decisiones, resultados y cosas aprendidas. Agregá lo nuevo arriba d
 
 ---
 
+## 2026-11-27 — Entrenamiento 1 (primer modelo)
+
+- Datos: `udayl/rocks` (2.388 fotos sin repetidas → 1.671 entrenamiento / 358 validación / 359 prueba).
+- Modelo: MobileNetV2 + transfer learning, exportado a `modelo/exportado/rocas.tflite` (2,5 MB).
+- **Exactitud prueba (top 1): 52,1 %**
+- **Top 3 prueba: 85,0 %**
+- Verificación del `.tflite` fuera de Colab: carga bien, entrada `[1, 224, 224, 3]` float32 (0–255),
+  salida `[1, 8]` con probabilidades que suman 1.
+- Pasada sobre **todas** las 2.388 fotos (incluye las de entrenamiento, así que es optimista): exactitud 63,8 %, top 3 90,7 %.
+  Acierto por roca en esa pasada: arenisca 92 %, andesita 82 %, gneis 76 %, caliza 69 %, esquisto 59 %,
+  granito 58 %, cuarcita 47 %, basalto 41 %.
+- Confusiones más grandes: **cuarcita → caliza / arenisca**, **caliza → arenisca**, **basalto → caliza / esquisto / andesita**.
+  Además el modelo dice "andesita" demasiado seguido (140 veces para 27 andesitas reales): los pesos por clase
+  quizás son demasiado fuertes.
+- Lectura: el top 3 (85 %) alcanza para empezar la app, porque la app muestra 3 opciones y después hace preguntas
+  (el ácido separa caliza; la dureza separa cuarcita de caliza). El top 1 hay que mejorarlo.
+- Ideas para el entrenamiento 2: pesos por clase más suaves (raíz cuadrada), ajuste fino con más capas y
+  learning rate 1e-4, probar EfficientNetB0, y sobre todo **fotos propias**.
+- Para la app: redimensionar la foto a 224×224 con interpolación **bilineal** (como en el entrenamiento).
+
+---
+
 ## 2026-11-26 — Corrección: error al cargar el dataset en Colab
 
 - **Síntoma:** en Colab, el Paso 3 (`load_dataset("udayl/rocks")`) descargaba los zip pero fallaba en

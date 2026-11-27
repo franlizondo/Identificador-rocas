@@ -57,7 +57,7 @@ Identificador-rocas/
 | Etapa | Qué se hace | Estado |
 |-------|-------------|--------|
 | 1. Base del proyecto | Estructura, README, fichas y preguntas (borrador) | ✅ Hecho |
-| 2. Primer modelo | Entrenar en Colab con el dataset público `udayl/rocks` y exportar a TensorFlow Lite | 🔜 Ejecutar el notebook |
+| 2. Primer modelo | Entrenar en Colab con el dataset público `udayl/rocks` y exportar a TensorFlow Lite | ✅ Hecho (top 1: 52 %, top 3: 85 %) |
 | 3. Revisión geológica | Un geólogo revisa `docs/fichas_rocas.md` y `docs/preguntas_identificacion.md` | ⏳ Pendiente |
 | 4. App Flutter (Android) | Cámara → modelo → top 3 → preguntas → ficha | ⏳ Próxima sesión |
 | 5. Fotos propias | Juntar fotos reales del NOA (ver `datos/README.md`) y reentrenar | ⏳ Pendiente |
