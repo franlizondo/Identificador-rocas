@@ -14,6 +14,12 @@ Registro de decisiones, resultados y cosas aprendidas. Agregá lo nuevo arriba d
 - Se comprobó que la app prepara la foto igual que el notebook: con las 8 fotos de ejemplo,
   el modelo elige la misma roca en los dos casos (diferencias de 1 a 6 puntos en los porcentajes).
 - Problema resuelto: `tflite_flutter` compila Java 11 y Kotlin 17 → `kotlin.jvm.target.validation.mode=warning`.
+- **Probada en Appetize (Android virtual) desde el iPad: funcionó todo** (carga del modelo, fotos de ejemplo,
+  resultado, preguntas y fichas). GitHub Actions sube cada APK a Appetize con el secreto `APPETIZE_TOKEN`.
+- Se agregaron 16 fotos para un "examen a ciegas" (13/16 aciertos en 1.er puesto, 14/16 entre los 3 primeros;
+  optimista porque el modelo pudo haber visto algunas).
+- Ojo: la separación entrenamiento/prueba de Colab no se puede reproducir exactamente (el orden de las carpetas
+  no estaba fijo en el entrenamiento 1; ya está corregido en el notebook).
 - Pendiente: probar en un celular real (cámara), y ajustar los factores 1,5 / 1,0 / 0,3 con muestras reales.
 
 ---
