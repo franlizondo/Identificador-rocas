@@ -14,6 +14,13 @@ jobs:
   compilar:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      # Clave de Appetize, guardada como "secreto" del repositorio (nunca se muestra).
+      # Si no está cargada, el paso de subir a Appetize se saltea.
+      APPETIZE_TOKEN: ${{ secrets.APPETIZE_TOKEN }}
+      # Código público de la app en Appetize (opcional). Si está, se actualiza esa
+      # misma app en vez de crear una nueva cada vez.
+      APPETIZE_PUBLIC_KEY: ${{ vars.APPETIZE_PUBLIC_KEY }}
     defaults:
       run:
         working-directory: app
@@ -55,3 +62,43 @@ jobs:
           name: identificador-rocas-apk
           path: app/build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
+
+      - name: Subir a Appetize (para probar en el navegador)
+        if: env.APPETIZE_TOKEN != ''
+        run: |
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          DESTINO=https://api.appetize.io/v1/apps
+          if [ -n "$APPETIZE_PUBLIC_KEY" ]; then DESTINO="$DESTINO/$APPETIZE_PUBLIC_KEY"; fi
+
+          case "$APPETIZE_TOKEN" in
+            tok_*) echo "La clave tiene el formato esperado (empieza con tok_)." ;;
+            *) echo "::warning::La clave NO empieza con tok_: puede que se haya copiado otra cosa." ;;
+          esac
+
+          # Intento 1: la clave en el encabezado X-API-KEY.
+          CODIGO=$(curl -s -o respuesta.json -w "%{http_code}" -X POST "$DESTINO" \
+            -H "X-API-KEY: $APPETIZE_TOKEN" -F "file=@$APK" -F "platform=android")
+          echo "Intento con X-API-KEY: HTTP $CODIGO"
+          # Intento 2: la clave como usuario (autenticación básica).
+          if [ "$CODIGO" = "401" ] || [ "$CODIGO" = "403" ]; then
+            CODIGO=$(curl -s -o respuesta.json -w "%{http_code}" -X POST "$DESTINO" \
+              -u "$APPETIZE_TOKEN:" -F "file=@$APK" -F "platform=android")
+            echo "Intento con autenticación básica: HTTP $CODIGO"
+          fi
+
+          python3 - "$CODIGO" <<'EOF'
+          import json, sys
+          codigo = sys.argv[1]
+          try:
+              datos = json.load(open("respuesta.json"))
+          except Exception:
+              datos = {}
+          if codigo.startswith("2") and datos.get("publicKey"):
+              clave = datos["publicKey"]
+              print("✅ App subida a Appetize.")
+              print(f"Abrila desde el iPad: https://appetize.io/app/{clave}")
+              print(f"Código público de la app: {clave}")
+          else:
+              print(f"❌ Appetize respondió HTTP {codigo}: {datos.get('message') or datos}")
+              sys.exit(1)
+          EOF

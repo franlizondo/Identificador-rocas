@@ -54,6 +54,21 @@ Cada vez que cambia algo en `app/` o en `modelo/exportado/`, **GitHub Actions** 
 
 [Appetize.io](https://appetize.io) muestra un celular Android virtual dentro del navegador.
 
+### Forma automática (recomendada desde el iPad)
+
+Safari en el iPad no deja elegir archivos `.apk`, así que GitHub sube la app a Appetize solo:
+
+1. En Appetize, creá una **API token** (clave) y copiala con el botón de copiar.
+2. En GitHub: **Settings → Secrets and variables → Actions → New repository secret**.
+   Nombre: `APPETIZE_TOKEN`. Valor: la clave. Guardar.
+3. Cada vez que se compila la app, el último paso ("Subir a Appetize") muestra en su registro
+   el enlace `https://appetize.io/app/...` para abrirla.
+4. Opcional, para no crear una app nueva en cada compilación: en la misma pantalla de GitHub, pestaña
+   **Variables → New repository variable**, nombre `APPETIZE_PUBLIC_KEY`, valor: el "código público"
+   que muestra ese registro.
+
+### Forma manual (desde una computadora)
+
 **1. Descargar el APK desde GitHub**
 1. En github.com/franlizondo/Identificador-rocas, tocá la pestaña **Actions**.
 2. Tocá la ejecución más reciente de **"App Android"** que tenga ✅ verde.
