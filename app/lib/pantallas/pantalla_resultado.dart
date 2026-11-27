@@ -59,8 +59,7 @@ class PantallaResultado extends StatelessWidget {
           ),
           if (rocaDeEjemplo != null) ...[
             const SizedBox(height: 8),
-            Text('Foto de ejemplo: es ${datos.nombre(rocaDeEjemplo!).toLowerCase()}.',
-                style: tema.textTheme.bodySmall),
+            _Respuesta(rocaReal: rocaDeEjemplo!, ordenadas: ordenadas, datos: datos),
           ],
           const SizedBox(height: 16),
           Text(
@@ -124,6 +123,35 @@ class PantallaResultado extends StatelessWidget {
           Text('Tocá una roca para ver su ficha.', style: tema.textTheme.bodySmall),
         ],
       ),
+    );
+  }
+}
+
+/// Para fotos de ejemplo o de prueba: dice qué roca es y si la app acertó.
+class _Respuesta extends StatelessWidget {
+  const _Respuesta({required this.rocaReal, required this.ordenadas, required this.datos});
+
+  final String rocaReal;
+  final List<MapEntry<String, double>> ordenadas;
+  final DatosRocas datos;
+
+  @override
+  Widget build(BuildContext context) {
+    final tema = Theme.of(context);
+    final puesto = ordenadas.indexWhere((e) => e.key == rocaReal) + 1;
+    final nombre = datos.nombre(rocaReal).toLowerCase();
+    final String mensaje;
+    if (puesto == 1) {
+      mensaje = '✅ Esta foto es de $nombre: la app acertó.';
+    } else if (puesto <= 3) {
+      mensaje = '🟡 Esta foto es de $nombre: quedó en el puesto $puesto.';
+    } else {
+      mensaje = '❌ Esta foto es de $nombre: quedó fuera de las 3 primeras (puesto $puesto).';
+    }
+    return Card(
+      key: const Key('respuesta_real'),
+      color: tema.colorScheme.secondaryContainer,
+      child: Padding(padding: const EdgeInsets.all(12), child: Text(mensaje)),
     );
   }
 }

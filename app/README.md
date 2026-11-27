@@ -83,9 +83,16 @@ Safari en el iPad no deja elegir archivos `.apk`, así que GitHub sube la app a 
 
 > El plan gratis de Appetize tiene pocos minutos de uso por mes: aprovechalos para recorrer las pantallas.
 
-## Fotos de ejemplo
+## Fotos de ejemplo y examen a ciegas
 
-Las 8 fotos de `assets/ejemplos/` salen del dataset público `udayl/rocks` y se eligieron porque se ven
+- `assets/ejemplos/`: 8 fotos, una por roca, con el nombre a la vista.
+- `assets/pruebas/`: 16 fotos (2 por roca) para un **examen a ciegas**: en la pantalla solo dicen
+  "Foto 1, Foto 2…"; la roca correcta aparece recién en el resultado, junto con el puesto en que quedó.
+  La lista con las respuestas está en `fotosDePrueba` (`lib/pantallas/pantalla_inicio.dart`).
+  Con el modelo actual: 13 de 16 aciertos en el 1.er puesto y 14 de 16 entre los 3 primeros
+  (optimista: son fotos claras y el modelo pudo haber visto algunas al entrenar).
+
+Las fotos de `assets/ejemplos/` y `assets/pruebas/` salen del dataset público `udayl/rocks` y se eligieron porque se ven
 típicas de cada roca. Son **solo para pruebas**: vienen de internet y sus derechos no están claros, así que
 **hay que reemplazarlas por fotos propias antes de publicar la app**. Además, el modelo vio muchas de esas
 fotos al entrenar, así que con ellas acierta más que con fotos nuevas.

@@ -15,6 +15,29 @@ const List<String> rocasDeEjemplo = [
   'cuarcita', 'esquisto', 'gneis', 'granito',
 ];
 
+/// Fotos para el "examen a ciegas" (`assets/pruebas/`): en la pantalla no se dice
+/// qué roca es; la respuesta aparece recién en el resultado.
+/// Salen del mismo dataset que el entrenamiento, así que el modelo pudo haber
+/// visto algunas: sirven para probar la app, no para medir la exactitud real.
+const List<(String, String)> fotosDePrueba = [
+  ('prueba_01.jpg', 'arenisca'),
+  ('prueba_02.jpg', 'arenisca'),
+  ('prueba_03.jpg', 'basalto'),
+  ('prueba_04.jpg', 'granito'),
+  ('prueba_05.jpg', 'esquisto'),
+  ('prueba_06.jpg', 'andesita'),
+  ('prueba_07.jpg', 'caliza'),
+  ('prueba_08.jpg', 'cuarcita'),
+  ('prueba_09.jpg', 'andesita'),
+  ('prueba_10.jpg', 'esquisto'),
+  ('prueba_11.jpg', 'gneis'),
+  ('prueba_12.jpg', 'caliza'),
+  ('prueba_13.jpg', 'granito'),
+  ('prueba_14.jpg', 'basalto'),
+  ('prueba_15.jpg', 'gneis'),
+  ('prueba_16.jpg', 'cuarcita'),
+];
+
 class PantallaInicio extends StatefulWidget {
   const PantallaInicio({super.key});
 
@@ -52,6 +75,11 @@ class _PantallaInicioState extends State<PantallaInicio> {
 
   Future<void> _usarEjemplo(String roca, Clasificador c, DatosRocas d) async {
     final datos = await rootBundle.load('assets/ejemplos/$roca.jpg');
+    await _analizar(datos.buffer.asUint8List(), c, d, rocaReal: roca);
+  }
+
+  Future<void> _usarPrueba(String archivo, String roca, Clasificador c, DatosRocas d) async {
+    final datos = await rootBundle.load('assets/pruebas/$archivo');
     await _analizar(datos.buffer.asUint8List(), c, d, rocaReal: roca);
   }
 
@@ -159,6 +187,40 @@ class _PantallaInicioState extends State<PantallaInicio> {
                     ),
                     const SizedBox(height: 4),
                     Text(d.nombre(roca), style: tema.textTheme.bodySmall),
+                  ],
+                ),
+              ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        Text('Examen a ciegas: ¿qué roca es?', style: tema.textTheme.titleMedium),
+        const SizedBox(height: 4),
+        Text('Pensá vos primero qué roca es; la respuesta aparece en el resultado.',
+            style: tema.textTheme.bodySmall),
+        const SizedBox(height: 8),
+        GridView.count(
+          crossAxisCount: 4,
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          mainAxisSpacing: 8,
+          crossAxisSpacing: 8,
+          childAspectRatio: 0.8,
+          children: [
+            for (var i = 0; i < fotosDePrueba.length; i++)
+              InkWell(
+                key: Key('prueba_${i + 1}'),
+                onTap: () => _usarPrueba(fotosDePrueba[i].$1, fotosDePrueba[i].$2, c, d),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: Image.asset('assets/pruebas/${fotosDePrueba[i].$1}',
+                            fit: BoxFit.cover, width: double.infinity),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text('Foto ${i + 1}', style: tema.textTheme.bodySmall),
                   ],
                 ),
               ),

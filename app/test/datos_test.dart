@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:identificador_rocas/datos/datos_rocas.dart';
+import 'package:identificador_rocas/pantallas/pantalla_inicio.dart';
 
 void main() {
   final datos = DatosRocas.desdeTexto(
@@ -40,6 +41,21 @@ void main() {
         expect(ids.containsAll(e.posibles), isTrue, reason: '${p.id}/$roca');
         expect(e.tipicas.intersection(e.posibles), isEmpty, reason: '${p.id}/$roca');
       });
+    }
+  });
+
+  test('las fotos de ejemplo y de prueba existen y son de rocas conocidas', () {
+    for (final roca in rocasDeEjemplo) {
+      expect(File('assets/ejemplos/$roca.jpg').existsSync(), isTrue, reason: roca);
+    }
+    expect(fotosDePrueba, hasLength(16));
+    for (final (archivo, roca) in fotosDePrueba) {
+      expect(File('assets/pruebas/$archivo').existsSync(), isTrue, reason: archivo);
+      expect(etiquetas, contains(roca), reason: archivo);
+    }
+    // Dos fotos de prueba por roca.
+    for (final roca in etiquetas) {
+      expect(fotosDePrueba.where((f) => f.$2 == roca), hasLength(2), reason: roca);
     }
   });
 }
