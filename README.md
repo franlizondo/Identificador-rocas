@@ -45,7 +45,7 @@ Identificador-rocas/
 │   ├── README.md
 │   ├── entrenamiento.ipynb   (notebook para Google Colab)
 │   └── exportado/            (acá va el modelo .tflite cuando lo entrenes)
-├── app/                      ← la app en Flutter (próxima sesión)
+├── app/                      ← la app en Flutter (ver app/README.md)
 └── docs/                     ← contenido geológico
     ├── fichas_rocas.md       (fichas de las 8 rocas)
     ├── preguntas_identificacion.md
@@ -59,7 +59,7 @@ Identificador-rocas/
 | 1. Base del proyecto | Estructura, README, fichas y preguntas (borrador) | ✅ Hecho |
 | 2. Primer modelo | Entrenar en Colab con el dataset público `udayl/rocks` y exportar a TensorFlow Lite | ✅ Hecho (top 1: 52 %, top 3: 85 %) |
 | 3. Revisión geológica | Un geólogo revisa `docs/fichas_rocas.md` y `docs/preguntas_identificacion.md` | ⏳ Pendiente |
-| 4. App Flutter (Android) | Cámara → modelo → top 3 → preguntas → ficha | ⏳ Próxima sesión |
+| 4. App Flutter (Android) | Cámara → modelo → top 3 → preguntas → ficha | 🧪 Primera versión: probar en Appetize (ver `app/README.md`) |
 | 5. Fotos propias | Juntar fotos reales del NOA (ver `datos/README.md`) y reentrenar | ⏳ Pendiente |
 | 6. Pruebas con estudiantes | Probar en el campo, medir aciertos, corregir | ⏳ Pendiente |
 | 7. iPhone | Compilar y probar la versión para iOS | ⏳ Pendiente |

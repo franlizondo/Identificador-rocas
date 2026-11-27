@@ -4,6 +4,20 @@ Registro de decisiones, resultados y cosas aprendidas. Agregá lo nuevo arriba d
 
 ---
 
+## 2026-11-27 — Primera versión de la app
+
+- App Flutter en `app/` (Flutter 3.47.9, `tflite_flutter` 0.12.1). Pantallas: inicio, resultado,
+  preguntas de campo y ficha. Fichas y preguntas en `app/assets/datos/*.json`.
+- Sin celular Android por ahora: se prueba en **Appetize** (Android virtual en el navegador del iPad).
+  Para eso la app trae **8 fotos de ejemplo** (solo para pruebas; reemplazar por fotos propias).
+- GitHub Actions compila el APK; el modelo se copia desde `modelo/exportado/` (un solo lugar).
+- Se comprobó que la app prepara la foto igual que el notebook: con las 8 fotos de ejemplo,
+  el modelo elige la misma roca en los dos casos (diferencias de 1 a 6 puntos en los porcentajes).
+- Problema resuelto: `tflite_flutter` compila Java 11 y Kotlin 17 → `kotlin.jvm.target.validation.mode=warning`.
+- Pendiente: probar en un celular real (cámara), y ajustar los factores 1,5 / 1,0 / 0,3 con muestras reales.
+
+---
+
 ## 2026-11-27 — Entrenamiento 1 (primer modelo)
 
 - Datos: `udayl/rocks` (2.388 fotos sin repetidas → 1.671 entrenamiento / 358 validación / 359 prueba).
