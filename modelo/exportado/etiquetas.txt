@@ -1,0 +1,8 @@
+andesita
+arenisca
+basalto
+caliza
+cuarcita
+esquisto
+gneis
+granito
