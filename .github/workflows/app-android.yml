@@ -1,0 +1,57 @@
+# Compila la app Android automáticamente cada vez que cambia la app o el modelo.
+# El instalador (.apk) queda para descargar en la pestaña "Actions" de GitHub.
+name: App Android
+
+on:
+  push:
+    paths:
+      - "app/**"
+      - "modelo/exportado/**"
+      - ".github/workflows/app-android.yml"
+  workflow_dispatch: # permite ejecutarlo a mano desde la pestaña Actions
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Instalar Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: "3.47.9"
+          channel: stable
+          cache: true
+
+      - name: Copiar el modelo a la app
+        run: cp ../modelo/exportado/rocas.tflite ../modelo/exportado/etiquetas.txt assets/modelo/
+
+      - name: Descargar las bibliotecas
+        run: flutter pub get
+
+      - name: Revisar el código
+        run: flutter analyze
+
+      - name: Ejecutar las pruebas
+        run: flutter test
+
+      - name: Compilar el instalador (APK)
+        run: flutter build apk --release
+
+      - name: Guardar el APK para descargar
+        uses: actions/upload-artifact@v4
+        with:
+          name: identificador-rocas-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30

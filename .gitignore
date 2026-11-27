@@ -19,3 +19,7 @@ modelo/**/*.h5
 
 # Sistema
 .DS_Store
+
+# La app recibe una copia del modelo al compilar (desde modelo/exportado/)
+app/assets/modelo/*.tflite
+app/assets/modelo/etiquetas.txt

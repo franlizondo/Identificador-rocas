@@ -1,0 +1,77 @@
+{
+  "aviso": "Borrador: estas fichas todavía no fueron revisadas por un geólogo. Fuente: docs/fichas_rocas.md.",
+  "rocas": {
+    "granito": {
+      "nombre": "Granito",
+      "tipo": "Ígnea plutónica (intrusiva), félsica",
+      "formacion": "El magma se enfría lentamente, en profundidad, dentro de la corteza. Como se enfría despacio, los cristales crecen y se ven a simple vista.",
+      "minerales": ["Cuarzo (gris, vítreo)", "Feldespato potásico (rosado o blanco)", "Plagioclasa (blanca)", "Mica: biotita negra y/o muscovita plateada", "A veces anfíbol (hornblenda)"],
+      "reconocimiento": ["Textura granular gruesa: cristales de varios milímetros, entrelazados como un mosaico", "Colores claros (blanco, gris, rosado) con puntos negros", "Sin orientación: no forma bandas ni capas", "Dura: raya el vidrio", "No reacciona con ácido"],
+      "confusiones": "Gneis (si tiene bandas, es gneis), granodiorita o diorita (más oscuras), pegmatita (cristales enormes).",
+      "noa": "Muy común en las Sierras Pampeanas, por ejemplo en Catamarca y La Rioja (a verificar)."
+    },
+    "gneis": {
+      "nombre": "Gneis",
+      "tipo": "Metamórfica de grado alto, foliada (bandeada)",
+      "formacion": "Una roca preexistente (granito o rocas sedimentarias) queda sometida a mucha presión y temperatura en profundidad, sin fundirse. Los minerales se reorganizan y se separan en bandas.",
+      "minerales": ["Cuarzo y feldespato (bandas claras)", "Biotita y/o anfíbol (bandas oscuras)", "A veces granate"],
+      "reconocimiento": ["Bandas claras y oscuras alternadas, a veces onduladas o plegadas", "Grano medio a grueso", "Dura: raya el vidrio", "En general no se parte en lajas finas", "No reacciona con ácido"],
+      "confusiones": "Granito (no tiene bandas), esquisto (tiene más mica, brilla más y se parte en lajas).",
+      "noa": "Forma parte del basamento metamórfico de las Sierras Pampeanas (a verificar)."
+    },
+    "esquisto": {
+      "nombre": "Esquisto",
+      "tipo": "Metamórfica de grado medio, foliada (esquistosidad)",
+      "formacion": "Rocas de grano fino ricas en arcilla (lutitas) sufren presión y temperatura moderadas a altas. Las arcillas se transforman en micas que crecen orientadas en la misma dirección.",
+      "minerales": ["Micas (muscovita, biotita)", "Cuarzo", "A veces clorita, granate o estaurolita"],
+      "reconocimiento": ["Brillo sedoso o nacarado que centellea al girarla", "Se parte en lajas o láminas", "Grano fino a medio; las micas se ven a simple vista", "Las micas se rayan con el cortaplumas", "No reacciona con ácido (salvo esquistos con carbonatos)", "Puede tener granates como puntitos rojizos"],
+      "confusiones": "Gneis (menos mica, bandas más gruesas), pizarra o filita (grano mucho más fino).",
+      "noa": "Presente en el basamento de las Sierras Pampeanas y de la Cordillera Oriental (a verificar)."
+    },
+    "cuarcita": {
+      "nombre": "Cuarcita",
+      "tipo": "Metamórfica no foliada",
+      "formacion": "Una arenisca rica en cuarzo se calienta y comprime; los granos se sueldan y recristalizan formando una roca muy compacta. (Algunos autores llaman también cuarcita a una arenisca muy cementada por sílice.)",
+      "minerales": ["Cuarzo (más del 90 %)", "En menor cantidad: mica, feldespato, óxidos de hierro"],
+      "reconocimiento": ["Muy dura: raya el vidrio y el acero", "Brillo vítreo o aspecto azucarado", "Al romperse, la fractura atraviesa los granos", "Colores: blanca, gris, rosada, rojiza", "No reacciona con ácido (el mármol sí)"],
+      "confusiones": "Arenisca (más porosa y áspera, se desgrana), mármol (blando y reacciona al ácido), cuarzo de veta.",
+      "noa": ""
+    },
+    "arenisca": {
+      "nombre": "Arenisca",
+      "tipo": "Sedimentaria clástica",
+      "formacion": "Granos de arena (de 0,06 a 2 mm) transportados por ríos, viento o mar se acumulan, se compactan y quedan pegados por un cemento (sílice, carbonato de calcio u óxidos de hierro).",
+      "minerales": ["Cuarzo (mayoritario)", "Feldespato", "Fragmentos de otras rocas", "Cemento de sílice, calcita u óxidos de hierro (hematita: color rojo)"],
+      "reconocimiento": ["Áspera al tacto, como papel de lija", "Se ven o se sienten los granos de arena", "Suele mostrar estratos (capas)", "Colores variados: rojiza, ocre, blanca, gris", "Puede desgranarse al rayarla", "Ácido: no reacciona, salvo que el cemento sea calcáreo (reacción débil)"],
+      "confusiones": "Cuarcita (más dura y compacta), caliza arenosa (reacciona más al ácido).",
+      "noa": "Muy común: areniscas rojas de la Quebrada de las Conchas (Salta) y de Talampaya (La Rioja) (a verificar)."
+    },
+    "caliza": {
+      "nombre": "Caliza",
+      "tipo": "Sedimentaria química u orgánica (bioquímica)",
+      "formacion": "El carbonato de calcio precipita del agua (mares, lagos) o se acumula a partir de caparazones y esqueletos de organismos.",
+      "minerales": ["Calcita (CaCO₃) mayoritaria", "Puede tener dolomita, arcilla, cuarzo y fósiles"],
+      "reconocimiento": ["Burbujea con ácido clorhídrico diluido: es la prueba más importante", "Blanda: se raya con el cortaplumas pero no con la uña", "Colores: gris, blanco, crema, beige", "Grano fino; puede tener fósiles u oolitas", "Las calizas dolomíticas burbujean poco"],
+      "confusiones": "Mármol (cristales brillantes), dolomía (reacción débil), arenisca con cemento calcáreo.",
+      "noa": "Por ejemplo, calizas de la Formación Yacoraite (Grupo Salta), en Salta y Jujuy (a verificar)."
+    },
+    "andesita": {
+      "nombre": "Andesita",
+      "tipo": "Ígnea volcánica (extrusiva), intermedia",
+      "formacion": "El magma sale a la superficie o queda muy cerca y se enfría rápido. Es típica de los volcanes de zonas de subducción; su nombre viene de los Andes.",
+      "minerales": ["Plagioclasa (la más abundante)", "Anfíbol (hornblenda)", "Piroxeno", "A veces biotita; casi sin cuarzo"],
+      "reconocimiento": ["Textura porfírica: matriz fina con cristales sueltos más grandes", "Plagioclasa blanca en tablitas y hornblenda negra en agujas", "Color gris medio, a veces verdoso, rojizo o morado", "Dura: raya el vidrio", "No reacciona con ácido"],
+      "confusiones": "Basalto (más oscuro y pesado), dacita o riolita (más claras, con cuarzo), diorita (grano grueso).",
+      "noa": "Muy común en la Puna y la Cordillera (a verificar)."
+    },
+    "basalto": {
+      "nombre": "Basalto",
+      "tipo": "Ígnea volcánica (extrusiva), máfica",
+      "formacion": "Lava muy fluida se enfría rápidamente en la superficie (coladas). Es la roca volcánica más común de la Tierra.",
+      "minerales": ["Plagioclasa (cálcica)", "Piroxeno (augita)", "A menudo olivino (verde)"],
+      "reconocimiento": ["Negra o gris muy oscura", "Grano muy fino: casi no se ven cristales", "Frecuentes vesículas (agujeros de gas)", "Pesada para su tamaño", "Dura: raya el vidrio", "No reacciona con ácido (salvo amígdalas de calcita)"],
+      "confusiones": "Andesita (más clara), gabro (grano grueso), escoria volcánica (muy porosa y liviana).",
+      "noa": "Coladas basálticas en la Puna y otros sectores volcánicos (a verificar)."
+    }
+  }
+}

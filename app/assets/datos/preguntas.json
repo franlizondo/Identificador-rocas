@@ -1,0 +1,143 @@
+{
+  "aviso": "Borrador: la tabla de respuestas esperadas todavía no fue revisada por un geólogo. Fuente: docs/preguntas_identificacion.md.",
+  "factores": { "tipica": 1.5, "posible": 1.0, "no_esperable": 0.3, "no_se": 1.0 },
+  "preguntas": [
+    {
+      "id": "acido",
+      "titulo": "Reacción al ácido",
+      "pregunta": "¿Qué pasa al poner una gota de ácido clorhídrico diluido (10 %, en frío)?",
+      "ayuda": "Una gota sobre superficie fresca. Si no burbujea, raspá un poco de polvo y probá sobre el polvo. Usá anteojos de protección y hacelo con supervisión docente. El vinagre sirve como alternativa, pero reacciona mucho más lento.",
+      "peso": 1.0,
+      "opciones": [
+        { "id": "A", "texto": "Burbujea fuerte enseguida" },
+        { "id": "B", "texto": "Burbujea poco, o solo sobre el polvo" },
+        { "id": "C", "texto": "No burbujea" }
+      ],
+      "esperado": {
+        "granito":  { "tipica": ["C"], "posible": [] },
+        "gneis":    { "tipica": ["C"], "posible": [] },
+        "esquisto": { "tipica": ["C"], "posible": ["B"] },
+        "cuarcita": { "tipica": ["C"], "posible": [] },
+        "arenisca": { "tipica": ["C"], "posible": ["B"] },
+        "caliza":   { "tipica": ["A"], "posible": ["B"] },
+        "andesita": { "tipica": ["C"], "posible": [] },
+        "basalto":  { "tipica": ["C"], "posible": [] }
+      }
+    },
+    {
+      "id": "dureza",
+      "titulo": "Dureza",
+      "pregunta": "¿Con qué se puede rayar la roca?",
+      "ayuda": "Sobre una superficie fresca y limpia, intentá rayar con fuerza. Pasá el dedo: si queda un surco, la rayaste; si es solo polvo que se borra, fue el objeto el que se gastó. Probá en varios granos.",
+      "peso": 1.0,
+      "opciones": [
+        { "id": "A", "texto": "Se raya con la uña" },
+        { "id": "B", "texto": "Se raya con el cortaplumas, pero no con la uña" },
+        { "id": "C", "texto": "No se raya con el cortaplumas y raya el vidrio" }
+      ],
+      "esperado": {
+        "granito":  { "tipica": ["C"], "posible": [] },
+        "gneis":    { "tipica": ["C"], "posible": [] },
+        "esquisto": { "tipica": ["B"], "posible": ["C"] },
+        "cuarcita": { "tipica": ["C"], "posible": [] },
+        "arenisca": { "tipica": ["C"], "posible": ["B"] },
+        "caliza":   { "tipica": ["B"], "posible": [] },
+        "andesita": { "tipica": ["C"], "posible": [] },
+        "basalto":  { "tipica": ["C"], "posible": [] }
+      }
+    },
+    {
+      "id": "estructura",
+      "titulo": "Estructura",
+      "pregunta": "¿La roca tiene alguna orientación o forma especial?",
+      "ayuda": "Mirá la roca entera y sus costados. Buscá bandas de colores, lajas, capas o agujeritos.",
+      "peso": 1.0,
+      "opciones": [
+        { "id": "A", "texto": "Bandas claras y oscuras alternadas" },
+        { "id": "B", "texto": "Se parte en lajas o láminas brillantes" },
+        { "id": "C", "texto": "Capas de sedimento (estratos)" },
+        { "id": "D", "texto": "Agujeritos (vesículas)" },
+        { "id": "E", "texto": "Nada: es masiva, sin orientación" }
+      ],
+      "esperado": {
+        "granito":  { "tipica": ["E"], "posible": [] },
+        "gneis":    { "tipica": ["A"], "posible": [] },
+        "esquisto": { "tipica": ["B"], "posible": [] },
+        "cuarcita": { "tipica": ["E"], "posible": ["C"] },
+        "arenisca": { "tipica": ["C"], "posible": ["E"] },
+        "caliza":   { "tipica": ["C", "E"], "posible": [] },
+        "andesita": { "tipica": ["E"], "posible": ["D"] },
+        "basalto":  { "tipica": ["E", "D"], "posible": [] }
+      }
+    },
+    {
+      "id": "brillo",
+      "titulo": "Brillo",
+      "pregunta": "¿Cómo refleja la luz la superficie fresca?",
+      "ayuda": "Mirala al sol o con buena luz, girándola.",
+      "peso": 1.0,
+      "opciones": [
+        { "id": "A", "texto": "Vítreo (como vidrio)" },
+        { "id": "B", "texto": "Sedoso o nacarado: centellea al girarla" },
+        { "id": "C", "texto": "Mate o terroso (no brilla)" }
+      ],
+      "esperado": {
+        "granito":  { "tipica": ["A"], "posible": ["C"] },
+        "gneis":    { "tipica": [], "posible": ["A", "B", "C"] },
+        "esquisto": { "tipica": ["B"], "posible": [] },
+        "cuarcita": { "tipica": ["A"], "posible": [] },
+        "arenisca": { "tipica": ["C"], "posible": [] },
+        "caliza":   { "tipica": ["C"], "posible": [] },
+        "andesita": { "tipica": ["C"], "posible": [] },
+        "basalto":  { "tipica": ["C"], "posible": [] }
+      }
+    },
+    {
+      "id": "grano",
+      "titulo": "Tamaño de grano",
+      "pregunta": "¿Se ven los granos o cristales que forman la roca?",
+      "ayuda": "Mirá la superficie fresca a simple vista y con lupa (10×).",
+      "peso": 1.0,
+      "opciones": [
+        { "id": "A", "texto": "Grueso: cristales de más de 5 mm" },
+        { "id": "B", "texto": "Medio: se ven a simple vista, de 1 a 5 mm" },
+        { "id": "C", "texto": "Fino: hace falta lupa, o se ven granos de arena" },
+        { "id": "D", "texto": "Muy fino: no se ven ni con lupa" },
+        { "id": "E", "texto": "Mezcla: matriz fina con cristales grandes sueltos" }
+      ],
+      "esperado": {
+        "granito":  { "tipica": ["A", "B"], "posible": [] },
+        "gneis":    { "tipica": ["A", "B"], "posible": [] },
+        "esquisto": { "tipica": ["B", "C"], "posible": [] },
+        "cuarcita": { "tipica": ["B", "C"], "posible": [] },
+        "arenisca": { "tipica": ["C"], "posible": ["B"] },
+        "caliza":   { "tipica": ["C", "D"], "posible": [] },
+        "andesita": { "tipica": ["E"], "posible": ["D"] },
+        "basalto":  { "tipica": ["D"], "posible": ["E"] }
+      }
+    },
+    {
+      "id": "raya",
+      "titulo": "Color de la raya",
+      "pregunta": "¿De qué color es el polvo al frotar la roca sobre porcelana sin esmaltar?",
+      "ayuda": "Frotá con fuerza una punta de la roca sobre el revés de un azulejo. Esta prueba ayuda poco con rocas, por eso cuenta menos.",
+      "peso": 0.5,
+      "opciones": [
+        { "id": "A", "texto": "Blanca o gris clara" },
+        { "id": "B", "texto": "Gris oscura" },
+        { "id": "C", "texto": "Rojiza o castaña" },
+        { "id": "D", "texto": "No deja raya (la roca raya la porcelana)" }
+      ],
+      "esperado": {
+        "granito":  { "tipica": ["D"], "posible": ["A"] },
+        "gneis":    { "tipica": ["D"], "posible": ["A"] },
+        "esquisto": { "tipica": ["A"], "posible": ["B"] },
+        "cuarcita": { "tipica": ["D"], "posible": ["A"] },
+        "arenisca": { "tipica": ["A", "C"], "posible": [] },
+        "caliza":   { "tipica": ["A"], "posible": [] },
+        "andesita": { "tipica": ["D"], "posible": ["A", "B"] },
+        "basalto":  { "tipica": ["D"], "posible": ["B"] }
+      }
+    }
+  ]
+}
