@@ -26,6 +26,7 @@ Lo que encontramos al revisarlo (noviembre 2026):
 | caliza   | `Limestone` (452) + `Fossiliferous Limestone` (272) + `Oolitic Limestone` (196) + `Dolomitic Limestone` (48) | 968 |
 | andesita | `andesite` | **27** |
 | basalto  | `Basalt` (180) + `olivine basalt` (81) | 261 |
+| cuarzo (mineral) | `quartz` (casi todo cristales de colección y piedras pulidas) | 198 |
 
 Problemas a tener en cuenta:
 

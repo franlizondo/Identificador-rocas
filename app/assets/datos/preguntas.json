@@ -21,7 +21,8 @@
         "arenisca": { "tipica": ["C"], "posible": ["B"] },
         "caliza":   { "tipica": ["A"], "posible": ["B"] },
         "andesita": { "tipica": ["C"], "posible": [] },
-        "basalto":  { "tipica": ["C"], "posible": [] }
+        "basalto":  { "tipica": ["C"], "posible": [] },
+        "cuarzo":   { "tipica": ["C"], "posible": [] }
       }
     },
     {
@@ -43,7 +44,8 @@
         "arenisca": { "tipica": ["C"], "posible": ["B"] },
         "caliza":   { "tipica": ["B"], "posible": [] },
         "andesita": { "tipica": ["C"], "posible": [] },
-        "basalto":  { "tipica": ["C"], "posible": [] }
+        "basalto":  { "tipica": ["C"], "posible": [] },
+        "cuarzo":   { "tipica": ["C"], "posible": [] }
       }
     },
     {
@@ -67,7 +69,8 @@
         "arenisca": { "tipica": ["C"], "posible": ["E"] },
         "caliza":   { "tipica": ["C", "E"], "posible": [] },
         "andesita": { "tipica": ["E"], "posible": ["D"] },
-        "basalto":  { "tipica": ["E", "D"], "posible": [] }
+        "basalto":  { "tipica": ["E", "D"], "posible": [] },
+        "cuarzo":   { "tipica": ["E"], "posible": [] }
       }
     },
     {
@@ -89,7 +92,8 @@
         "arenisca": { "tipica": ["C"], "posible": [] },
         "caliza":   { "tipica": ["C"], "posible": [] },
         "andesita": { "tipica": ["C"], "posible": [] },
-        "basalto":  { "tipica": ["C"], "posible": [] }
+        "basalto":  { "tipica": ["C"], "posible": [] },
+        "cuarzo":   { "tipica": ["A"], "posible": [] }
       }
     },
     {
@@ -113,7 +117,8 @@
         "arenisca": { "tipica": ["C"], "posible": ["B"] },
         "caliza":   { "tipica": ["C", "D"], "posible": [] },
         "andesita": { "tipica": ["E"], "posible": ["D"] },
-        "basalto":  { "tipica": ["D"], "posible": ["E"] }
+        "basalto":  { "tipica": ["D"], "posible": ["E"] },
+        "cuarzo":   { "tipica": ["A", "D"], "posible": [] }
       }
     },
     {
@@ -136,7 +141,8 @@
         "arenisca": { "tipica": ["A", "C"], "posible": [] },
         "caliza":   { "tipica": ["A"], "posible": [] },
         "andesita": { "tipica": ["D"], "posible": ["A", "B"] },
-        "basalto":  { "tipica": ["D"], "posible": ["B"] }
+        "basalto":  { "tipica": ["D"], "posible": ["B"] },
+        "cuarzo":   { "tipica": ["D"], "posible": ["A"] }
       }
     }
   ]

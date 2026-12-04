@@ -11,31 +11,33 @@ import 'pantalla_resultado.dart';
 /// Fotos de ejemplo que vienen con la app (`assets/ejemplos/<roca>.jpg`).
 /// Sirven para probar la app sin cámara (por ejemplo, en un emulador).
 const List<String> rocasDeEjemplo = [
-  'andesita', 'arenisca', 'basalto', 'caliza',
-  'cuarcita', 'esquisto', 'gneis', 'granito',
+  'andesita', 'arenisca', 'basalto', 'caliza', 'cuarcita',
+  'cuarzo', 'esquisto', 'gneis', 'granito',
 ];
 
 /// Fotos para el "examen a ciegas" (`assets/pruebas/`): en la pantalla no se dice
 /// qué roca es; la respuesta aparece recién en el resultado.
-/// Salen del mismo dataset que el entrenamiento, así que el modelo pudo haber
-/// visto algunas: sirven para probar la app, no para medir la exactitud real.
+/// Salen del grupo de PRUEBA del entrenamiento: el modelo nunca las vio al aprender,
+/// así que sirven para ver cómo le va con fotos nuevas (2 por clase).
 const List<(String, String)> fotosDePrueba = [
   ('prueba_01.jpg', 'arenisca'),
-  ('prueba_02.jpg', 'arenisca'),
-  ('prueba_03.jpg', 'basalto'),
+  ('prueba_02.jpg', 'cuarcita'),
+  ('prueba_03.jpg', 'caliza'),
   ('prueba_04.jpg', 'granito'),
   ('prueba_05.jpg', 'esquisto'),
-  ('prueba_06.jpg', 'andesita'),
-  ('prueba_07.jpg', 'caliza'),
-  ('prueba_08.jpg', 'cuarcita'),
-  ('prueba_09.jpg', 'andesita'),
-  ('prueba_10.jpg', 'esquisto'),
-  ('prueba_11.jpg', 'gneis'),
-  ('prueba_12.jpg', 'caliza'),
-  ('prueba_13.jpg', 'granito'),
-  ('prueba_14.jpg', 'basalto'),
-  ('prueba_15.jpg', 'gneis'),
+  ('prueba_06.jpg', 'basalto'),
+  ('prueba_07.jpg', 'esquisto'),
+  ('prueba_08.jpg', 'andesita'),
+  ('prueba_09.jpg', 'caliza'),
+  ('prueba_10.jpg', 'granito'),
+  ('prueba_11.jpg', 'basalto'),
+  ('prueba_12.jpg', 'andesita'),
+  ('prueba_13.jpg', 'cuarzo'),
+  ('prueba_14.jpg', 'gneis'),
+  ('prueba_15.jpg', 'arenisca'),
   ('prueba_16.jpg', 'cuarcita'),
+  ('prueba_17.jpg', 'cuarzo'),
+  ('prueba_18.jpg', 'gneis'),
 ];
 
 class PantallaInicio extends StatefulWidget {
@@ -165,7 +167,7 @@ class _PantallaInicioState extends State<PantallaInicio> {
         Text('O probá con una foto de ejemplo', style: tema.textTheme.titleMedium),
         const SizedBox(height: 8),
         GridView.count(
-          crossAxisCount: 4,
+          crossAxisCount: 3,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 8,
@@ -199,7 +201,7 @@ class _PantallaInicioState extends State<PantallaInicio> {
             style: tema.textTheme.bodySmall),
         const SizedBox(height: 8),
         GridView.count(
-          crossAxisCount: 4,
+          crossAxisCount: 3,
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           mainAxisSpacing: 8,

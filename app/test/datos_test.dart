@@ -16,8 +16,13 @@ void main() {
       .toList();
 
   test('hay una ficha por cada roca del modelo', () {
-    expect(etiquetas, hasLength(8));
+    expect(etiquetas, hasLength(9)); // 8 rocas + el cuarzo
     expect(datos.fichas.keys.toSet(), etiquetas.toSet());
+  });
+
+  test('el cuarzo está marcado como mineral y las rocas no', () {
+    expect(datos.fichas['cuarzo']!.esMineral, isTrue);
+    expect(datos.fichas.values.where((f) => f.esMineral).map((f) => f.id), ['cuarzo']);
   });
 
   test('cada ficha tiene su contenido', () {
@@ -30,7 +35,7 @@ void main() {
     }
   });
 
-  test('cada pregunta tiene respuestas esperadas válidas para las 8 rocas', () {
+  test('cada pregunta tiene respuestas esperadas válidas para todas las clases', () {
     expect(datos.preguntas.map((p) => p.id),
         containsAll(['dureza', 'acido', 'brillo', 'raya', 'grano', 'estructura']));
     for (final p in datos.preguntas) {
@@ -48,7 +53,7 @@ void main() {
     for (final roca in rocasDeEjemplo) {
       expect(File('assets/ejemplos/$roca.jpg').existsSync(), isTrue, reason: roca);
     }
-    expect(fotosDePrueba, hasLength(16));
+    expect(fotosDePrueba, hasLength(18));
     for (final (archivo, roca) in fotosDePrueba) {
       expect(File('assets/pruebas/$archivo').existsSync(), isTrue, reason: archivo);
       expect(etiquetas, contains(roca), reason: archivo);

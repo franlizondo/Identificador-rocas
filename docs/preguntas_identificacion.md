@@ -133,6 +133,7 @@ No estaba en la lista original, pero **es la mejor pregunta para separar granito
 | Caliza    | B✔ | A✔ B~ | C✔ | A✔ | C✔ D✔ | C✔ E✔ |
 | Andesita  | C✔ | C✔ | C✔ | A~ B~ D✔ | E✔ D~ | E✔ D~ |
 | Basalto   | C✔ | C✔ | C✔ | B~ D✔ | D✔ E~ | E✔ D✔ |
+| Cuarzo (mineral) | C✔ | C✔ | A✔ | D✔ A~ | A✔ D✔ | E✔ |
 
 ### Cómo podría usarla la app (idea inicial, simple)
 
@@ -149,6 +150,7 @@ Los factores (1,5 / 1,0 / 0,3) son **a ajustar** probando con muestras reales.
 | Si las candidatas son… | Pregunta más útil |
 |------------------------|-------------------|
 | Caliza vs. cualquier otra | Ácido |
+| Cuarzo vs. cuarcita | Grano (el cuarzo no muestra granos: cristales o masa uniforme; la cuarcita, granos soldados de aspecto azucarado) |
 | Granito vs. gneis | Estructura (bandas) |
 | Gneis vs. esquisto | Brillo y estructura (lajas) |
 | Cuarcita vs. arenisca | Dureza y fractura (¿rompe a través de los granos?) |

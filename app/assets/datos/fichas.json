@@ -72,6 +72,16 @@
       "reconocimiento": ["Negra o gris muy oscura", "Grano muy fino: casi no se ven cristales", "Frecuentes vesículas (agujeros de gas)", "Pesada para su tamaño", "Dura: raya el vidrio", "No reacciona con ácido (salvo amígdalas de calcita)"],
       "confusiones": "Andesita (más clara), gabro (grano grueso), escoria volcánica (muy porosa y liviana).",
       "noa": "Coladas basálticas en la Puna y otros sectores volcánicos (a verificar)."
+    },
+    "cuarzo": {
+      "nombre": "Cuarzo",
+      "es_mineral": true,
+      "tipo": "Mineral (no es una roca): óxido de silicio, SiO2. Es uno de los minerales más comunes de la corteza.",
+      "formacion": "Cristaliza a partir de magmas ricos en sílice (por eso está en el granito y en las pegmatitas) y de fluidos calientes que circulan por grietas de las rocas, donde forma vetas. Es tan resistente que, cuando las rocas se desgastan, sus granos quedan y forman la mayor parte de la arena.",
+      "minerales": ["Sílice pura (SiO2)", "Hialino o \"cristal de roca\": transparente", "Lechoso: blanco, el más común en vetas", "Ahumado: gris o marrón", "Amatista (violeta) y cuarzo rosa"],
+      "reconocimiento": ["Muy duro (7): raya el vidrio y el acero; el cortaplumas no lo raya", "Brillo vítreo, como el vidrio", "Fractura concoide (curva, como un vidrio roto); no se parte en planos", "Si tuvo espacio para crecer: cristales en prismas de seis caras con punta", "No reacciona con ácido", "En el campo, lo más común son vetas blancas de cuarzo lechoso que cortan a otras rocas"],
+      "confusiones": "Cuarcita (es una roca formada por granos de cuarzo soldados: se ven granos y tiene aspecto azucarado), calcita (blanda y burbujea con ácido), feldespato (más blando, se parte en planos brillantes), vidrio (más blando, a veces con burbujas).",
+      "noa": "Vetas de cuarzo y pegmatitas en las Sierras Pampeanas, por ejemplo en Catamarca y La Rioja (a verificar)."
     }
   }
 }

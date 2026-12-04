@@ -143,3 +143,30 @@ Referencias útiles para la prueba de dureza: uña ≈ 2,5 · cortaplumas o clav
   - **No reacciona** con ácido (salvo si las amígdalas son de calcita).
 - **Se puede confundir con:** andesita (más clara, con más fenocristales), gabro (mismos minerales pero grano grueso), escoria volcánica (muchísimos agujeros, liviana).
 - **En el NOA:** coladas basálticas en la Puna y en distintos sectores volcánicos. _(Verificar ejemplos.)_
+
+---
+
+## Cuarzo (mineral)
+
+> ℹ️ **El cuarzo es un mineral, no una roca.** Lo incluimos porque aparece todo el tiempo en el campo (vetas,
+> cristales, cantos rodados) y los estudiantes lo confunden con la cuarcita. Una roca está formada por uno o
+> varios minerales; la cuarcita, por ejemplo, es una roca hecha casi solo de granos de cuarzo.
+
+- **Qué es:** mineral del grupo de los silicatos (tectosilicato), óxido de silicio, **SiO₂**.
+- **Cómo se forma:** cristaliza a partir de magmas ricos en sílice (por eso está en el granito y en las pegmatitas)
+  y de fluidos hidrotermales que circulan por grietas, donde forma **vetas**. Es muy resistente a la meteorización:
+  cuando las rocas se desgastan, sus granos quedan y forman la mayor parte de la arena.
+- **Variedades:** hialino o "cristal de roca" (transparente), **lechoso** (blanco, el más común en vetas),
+  ahumado (gris-marrón), amatista (violeta), rosa.
+- **Cómo reconocerlo en el campo:**
+  - **Muy duro (7):** raya el vidrio y el acero; el cortaplumas no lo raya.
+  - **Brillo vítreo.**
+  - **Fractura concoide** (curva, como un vidrio roto). No tiene clivaje: no se parte en planos.
+  - Si tuvo espacio para crecer: **prismas de seis caras** terminados en punta.
+  - **No reacciona** con ácido.
+  - Raya: no deja (es más duro que la porcelana) o deja polvo blanco.
+- **Se puede confundir con:** cuarcita (roca: se ven granos soldados, aspecto azucarado), calcita (blanda,
+  burbujea con ácido, se parte en romboedros), feldespato (dureza 6, se parte en planos brillantes), vidrio
+  (más blando, a veces con burbujas).
+- **En el NOA:** vetas de cuarzo y pegmatitas en las Sierras Pampeanas, por ejemplo en Catamarca y La Rioja.
+  _(Verificar ejemplos.)_

@@ -24,6 +24,19 @@ void main() {
     expect(find.textContaining('Borrador'), findsOneWidget);
   });
 
+  testWidgets('la ficha del cuarzo aclara que es un mineral', (tester) async {
+    tester.view.physicalSize = const Size(1080, 4000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(MaterialApp(
+      home: PantallaFicha(ficha: datos.fichas['cuarzo']!, aviso: datos.avisoFichas),
+    ));
+    expect(find.text('Qué es'), findsOneWidget);
+    expect(find.text('Composición y variedades'), findsOneWidget);
+    expect(find.text('Tipo de roca'), findsNothing);
+    expect(find.textContaining('no es una roca'), findsOneWidget);
+  });
+
   testWidgets('responder "burbujea fuerte" cambia la roca más probable a caliza', (tester) async {
     tester.view.physicalSize = const Size(1080, 4000);
     tester.view.devicePixelRatio = 1;

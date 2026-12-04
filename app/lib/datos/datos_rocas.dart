@@ -17,6 +17,7 @@ class Ficha {
     required this.reconocimiento,
     required this.confusiones,
     required this.noa,
+    this.esMineral = false,
   });
 
   final String id; // nombre interno, igual que en etiquetas.txt (por ejemplo "granito")
@@ -28,6 +29,9 @@ class Ficha {
   final String confusiones;
   final String noa;
 
+  /// true para el cuarzo: es un mineral, no una roca (cambian algunos títulos de la ficha).
+  final bool esMineral;
+
   factory Ficha.desdeJson(String id, Map<String, dynamic> json) => Ficha(
         id: id,
         nombre: json['nombre'] as String,
@@ -37,6 +41,7 @@ class Ficha {
         reconocimiento: List<String>.from(json['reconocimiento'] as List),
         confusiones: json['confusiones'] as String,
         noa: json['noa'] as String,
+        esMineral: json['es_mineral'] as bool? ?? false,
       );
 }
 

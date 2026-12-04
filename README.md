@@ -25,7 +25,7 @@ Toda la app está en español.
 
 ## Rocas de la primera versión
 
-Elegimos 8 rocas comunes en el noroeste argentino:
+Elegimos 8 rocas comunes en el noroeste argentino, más el cuarzo:
 
 | Roca      | Tipo                  |
 |-----------|-----------------------|
@@ -37,6 +37,7 @@ Elegimos 8 rocas comunes en el noroeste argentino:
 | Cuarcita  | Metamórfica           |
 | Arenisca  | Sedimentaria          |
 | Caliza    | Sedimentaria          |
+| Cuarzo    | **Mineral** (no es una roca, pero aparece mucho en el campo) |
 
 ## Estructura del repositorio
 
