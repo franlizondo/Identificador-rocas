@@ -114,12 +114,13 @@ Safari en el iPad no deja elegir archivos `.apk`, así que GitHub sube la app a 
 
 ## Fotos de ejemplo y examen a ciegas
 
-- `assets/ejemplos/`: 8 fotos, una por roca, con el nombre a la vista.
-- `assets/pruebas/`: 16 fotos (2 por roca) para un **examen a ciegas**: en la pantalla solo dicen
+- `assets/ejemplos/`: 9 fotos, una por clase (8 rocas y el cuarzo), con el nombre a la vista.
+- `assets/pruebas/`: 18 fotos (2 por clase) para un **examen a ciegas**: en la pantalla solo dicen
   "Foto 1, Foto 2…"; la roca correcta aparece recién en el resultado, junto con el puesto en que quedó.
   La lista con las respuestas está en `fotosDePrueba` (`lib/pantallas/pantalla_inicio.dart`).
-  Con el modelo actual: 13 de 16 aciertos en el 1.er puesto y 14 de 16 entre los 3 primeros
-  (optimista: son fotos claras y el modelo pudo haber visto algunas al entrenar).
+  Salen del **grupo de prueba** del entrenamiento 2: el modelo **nunca las vio** al aprender.
+  Con el modelo actual: 9 de 18 aciertos en el 1.er puesto y 15 de 18 entre los 3 primeros
+  (parecido al examen completo: 55 % y 87 %).
 
 Las fotos de `assets/ejemplos/` y `assets/pruebas/` salen del dataset público `udayl/rocks` y se eligieron porque se ven
 típicas de cada roca. Son **solo para pruebas**: vienen de internet y sus derechos no están claros, así que

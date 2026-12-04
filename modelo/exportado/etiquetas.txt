@@ -3,6 +3,7 @@ arenisca
 basalto
 caliza
 cuarcita
+cuarzo
 esquisto
 gneis
 granito

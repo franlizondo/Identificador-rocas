@@ -4,6 +4,28 @@ Registro de decisiones, resultados y cosas aprendidas. Agregá lo nuevo arriba d
 
 ---
 
+## 2026-12-04 — Entrenamiento 2: se agrega el cuarzo (9 clases)
+
+- Pedido: agregar el **cuarzo**. Es un **mineral**, no una roca; se aclara en la ficha (`es_mineral: true`).
+- Datos: etiqueta `quartz` del dataset (198 fotos → 195 sin repetidas). Casi todas son cristales de colección y piedras
+  pulidas: para el cuarzo "de campo" (vetas, cuarzo lechoso) hacen falta fotos propias. No se usó `Silica`.
+- El notebook buscaba etiquetas por texto y "quartz" coincidía con "quartzite": ahora usa expresiones regulares.
+- Entrenado por Claude en CPU con `modelo/entrenamiento.ipynb` **sin cambios** (≈1 h; la fase 1 paró en la época 9 y
+  la fase 2 en la 15). Separación: 1808 entrenamiento / 387 validación / 388 prueba (ahora reproducible).
+- **Resultados en prueba:** exactitud **55,4 %**, top 3 **87,1 %** (antes, con 8 clases: 52,1 % y 85,0 %).
+  Cuarzo: encontró 29 de 29 (recall 1,00), precisión 0,69 (a veces confunde caliza blanca con cuarzo).
+  Peores: andesita y gneis (4 y 5 fotos de prueba: muy pocas para medir), basalto (recall 0,24), esquisto.
+  Confusiones principales: cuarcita → caliza (18), caliza → granito (18), cuarcita → arenisca (12), basalto → andesita (11).
+- **Hallazgo importante:** cómo se achica la foto a 224 × 224 cambia la exactitud ~3 puntos. El modelo aprendió con el
+  bilineal de TensorFlow (sin suavizado). Se corrigió:
+  - la **app** (`preprocesamiento.dart`) ahora achica exactamente como TensorFlow: con las 388 fotos de prueba pasó de
+    54,6 % / 87,1 % a **56,2 % / 88,1 %**;
+  - el **Paso 17 y 18** del notebook, que usaban otro método y daban una exactitud del `.tflite` más baja que la real.
+- Examen a ciegas de la app: 18 fotos **del grupo de prueba** (nunca vistas): 9/18 en 1.er puesto, 15/18 entre los 3.
+- Verificado: pruebas de la app (16), versión web en Chromium (carga, cuarzo de ejemplo 98 %, ficha de mineral).
+
+---
+
 ## 2026-11-27 — Versión web (para iPhone y cualquier navegador)
 
 - Misma app Flutter compilada para web; solo cambia el clasificador: `clasificador_web.dart` + LiteRT.js 2.6.0
